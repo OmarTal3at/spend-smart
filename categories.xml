@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?> <!-- Declares this file as UTF-8 XML 1.0 -->
+<spendSmart> <!-- Root element holding Spend Smart configuration -->
+  <groups> <!-- Container for all income and budget groups -->
+    <group id="income" name="Income" defaultPercent="0"> <!-- Base monthly income group -->
+      <subtitle>Salary · Freelance</subtitle> <!-- Short description of income sources -->
+      <category>Salary</category> <!-- Regular job salary category -->
+      <category>Freelance</category> <!-- Freelance project income category -->
+    </group> <!-- Ends income group -->
+    <group id="needs" name="Needs" defaultPercent="50"> <!-- Essential monthly expenses group -->
+      <subtitle>Rent · Food · Bills · Transport</subtitle> <!-- Examples shown on Budget page -->
+      <category>Rent</category> <!-- Housing rent expense category -->
+      <category>Food</category> <!-- Groceries and meals category -->
+      <category>Transport</category> <!-- Bus, taxi, or fuel category -->
+      <category>Bills</category> <!-- Utility and internet bills category -->
+    </group> <!-- Ends needs group -->
+    <group id="wants" name="Wants" defaultPercent="30"> <!-- Non-essential lifestyle group -->
+      <subtitle>Shopping · Fun · Subscriptions</subtitle> <!-- Examples shown on Budget page -->
+      <category>Shopping</category> <!-- Clothes and shopping category -->
+      <category>Fun</category> <!-- Movies and outings category -->
+      <category>Subscriptions</category> <!-- Monthly apps and streaming category -->
+    </group> <!-- Ends wants group -->
+    <group id="savings" name="Savings" defaultPercent="20"> <!-- Monthly savings goal group -->
+      <subtitle>Savings contributions</subtitle> <!-- Examples shown on Budget page -->
+      <category>Savings</category> <!-- Money set aside for savings -->
+    </group> <!-- Ends savings group -->
+  </groups> <!-- Ends groups list -->
+</spendSmart> <!-- Ends root XML element -->

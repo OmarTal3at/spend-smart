@@ -1,0 +1,724 @@
+/* ===== Spend Smart — Fintech Design System ===== */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap'); /* Loads the Inter font from Google Fonts */
+
+:root { /* Stores reusable color and size variables for the whole site */
+  --bg: #0F1729; /* Dark navy page background color */
+  --surface: #1A2440; /* Slightly lighter color for the top bar */
+  --card: #202C48; /* Background color for content cards */
+  --card-alt: #253050; /* Alternate background color for secondary buttons */
+  --border: rgba(255,255,255,0.07); /* Soft translucent border color */
+  --ink: #E8EDF5; /* Main light text color */
+  --mute: #6B7FA3; /* Muted text color for labels and hints */
+  --dim: #9AAAC4; /* Soft light text color for headings and notes */
+  --acc: #00C896; /* Main emerald green accent color */
+  --acc-dim: rgba(0,200,150,0.12); /* Soft transparent emerald background */
+  --acc-hover: #00E5AD; /* Brighter emerald hover color variable */
+  --green: #10B981; /* Positive income and healthy budget color */
+  --green-bg: rgba(16,185,129,0.1); /* Soft green background for success messages */
+  --red: #F43F5E; /* Negative expense and danger color */
+  --red-bg: rgba(244,63,94,0.1); /* Soft red background for errors and delete buttons */
+  --orange: #F59E0B; /* Warning color when budget usage reaches 80% */
+  --blue: #3B82F6; /* Blue accent variable kept for theme consistency */
+  --nav-h: 56px; /* Minimum height for the top navigation bar */
+} /* Ends the :root variable block */
+
+*, *::before, *::after { /* Selects every element and its before/after parts */
+  box-sizing: border-box; /* Includes padding and border inside width and height */
+} /* Ends global box-sizing rule */
+
+html { /* Styles the root HTML element */
+  color-scheme: dark; /* Tells browsers to use dark native controls */
+  scrollbar-width: thin; /* Makes the scrollbar thin in Firefox */
+  scrollbar-color: var(--surface) transparent; /* Sets scrollbar colors in Firefox */
+} /* Ends html rule */
+
+body { /* Styles the visible page body */
+  margin: 0; /* Removes default browser margin around the page */
+  background: var(--bg); /* Applies the dark navy background */
+  color: var(--ink); /* Applies the default light text color */
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, system-ui, sans-serif; /* Uses Inter with cross-browser fallbacks */
+  font-size: 15px; /* Sets the base text size */
+  line-height: 1.5; /* Adds comfortable space between text lines */
+  min-height: 100vh; /* Ensures the page fills at least the full screen height */
+} /* Ends body rule */
+
+/* ── Header & Navigation ── */
+header { /* Styles the top header wrapper around the navigation bar */
+  background: var(--surface); /* Gives the header the surface background color */
+  border-bottom: 1px solid var(--border); /* Adds a thin divider line under the header */
+  position: -webkit-sticky; /* Keeps header stuck at top in older Safari */
+  position: sticky; /* Keeps header stuck at the top when scrolling */
+  top: 0; /* Pins the sticky header to the top edge */
+  z-index: 100; /* Keeps the header above scrolling page content */
+} /* Ends header rule */
+
+header > nav { /* Child combinator: styles the nav directly inside header */
+  min-height: var(--nav-h); /* Matches the standard navigation bar height */
+  padding: 8px 24px; /* Adds inner space around navigation items */
+  display: flex; /* Places logo, links, and user badge in a row */
+  align-items: center; /* Vertically centers items inside the nav bar */
+  flex-wrap: wrap; /* Allows items to wrap cleanly on narrow screens */
+  gap: 8px; /* Adds space between nav sections */
+} /* Ends header nav rule */
+
+.brand { /* Styles the brand logo link in the navbar */
+  display: inline-flex; /* Places logo icon and brand text side by side */
+  align-items: center; /* Vertically aligns the logo icon and text */
+  gap: 8px; /* Adds space between the logo icon and text */
+  color: var(--acc); /* Colors the brand name with emerald accent */
+  font-size: 16px; /* Sets the brand text size */
+  font-weight: 700; /* Makes the brand name bold */
+  text-decoration: none; /* Removes the underline from the brand link */
+  margin-right: 16px; /* Adds space between brand and nav links */
+  letter-spacing: -0.3px; /* Slightly tightens letter spacing */
+} /* Ends .brand rule */
+
+.brand-logo { /* Styles the SVG logo image */
+  width: 22px; /* Sets the logo width */
+  height: 22px; /* Sets the logo height */
+  display: block; /* Removes extra baseline gap below the image */
+  flex-shrink: 0; /* Stops the logo from shrinking on small screens */
+} /* Ends .brand-logo rule */
+
+.nav-links { /* Styles the container holding page links */
+  display: flex; /* Places navigation links side by side */
+  align-items: center; /* Vertically centers the navigation links */
+  gap: 4px; /* Adds small space between links */
+  flex-wrap: wrap; /* Allows links to wrap instead of overflowing */
+} /* Ends .nav-links rule */
+
+.nav-links a { /* Descendant combinator: styles links inside .nav-links */
+  color: var(--mute); /* Colors inactive links muted blue-grey */
+  text-decoration: none; /* Removes default link underlines */
+  padding: 6px 12px; /* Adds comfortable clickable padding */
+  border-radius: 6px; /* Rounds the link background corners */
+  font-size: 14px; /* Sets the link font size */
+  font-weight: 500; /* Gives links medium text weight */
+  transition: color .15s, background .15s; /* Smoothly fades hover colors */
+} /* Ends .nav-links a rule */
+
+.nav-links a:hover { /* Styles a nav link when hovered */
+  color: var(--ink); /* Brightens link text on hover */
+  background: rgba(255,255,255,0.05); /* Adds a subtle hover background */
+} /* Ends .nav-links a:hover rule */
+
+.nav-links a.active { /* Styles the link for the current page */
+  color: var(--acc); /* Highlights the current link in emerald */
+  background: var(--acc-dim); /* Adds a soft emerald pill behind it */
+} /* Ends .nav-links a.active rule */
+
+#nav-user { /* ID selector: styles the logged-in user area in the navbar */
+  margin-left: auto; /* Pushes the user area to the far right */
+  display: flex; /* Places username and logout button side by side */
+  align-items: center; /* Vertically centers username and logout button */
+  gap: 10px; /* Adds space between username and logout button */
+} /* Ends #nav-user rule */
+
+#nav-user span { /* Descendant combinator: styles username text inside #nav-user */
+  font-size: 13px; /* Uses a compact font size for the username */
+  color: var(--dim); /* Colors the username soft light grey */
+  font-weight: 500; /* Gives the username medium weight */
+} /* Ends #nav-user span rule */
+
+.nav-logout { /* Styles the logout button in the navbar */
+  padding: 5px 12px; /* Keeps the logout button compact */
+  font-size: 12px; /* Uses smaller text for the logout button */
+} /* Ends .nav-logout rule */
+
+/* ── Focus Accessibility ── */
+a:focus-visible, button:focus-visible, .btn:focus-visible { /* Styles keyboard focus outlines */
+  outline: 2px solid var(--acc); /* Shows a clear emerald outline for keyboard users */
+  outline-offset: 2px; /* Adds a small gap around the focus outline */
+} /* Ends focus-visible rule */
+
+/* ── Layout & Headings ── */
+main { /* Styles the main content container */
+  max-width: 920px; /* Limits content width for easy reading on desktop */
+  margin: 0 auto; /* Centers the main container horizontally */
+  padding: 32px 20px 64px; /* Adds inner spacing around main content */
+} /* Ends main rule */
+
+h1 { /* Styles main page titles */
+  margin: 0 0 20px; /* Adds space below the page title */
+  font-size: 22px; /* Sets the main title size */
+  font-weight: 700; /* Makes the page title bold */
+  letter-spacing: -0.4px; /* Tightens letter spacing slightly */
+  color: var(--ink); /* Colors the title bright light text */
+} /* Ends h1 rule */
+
+.page-desc { /* Styles short intro text under a page title */
+  color: var(--mute); /* Colors the subtitle muted blue-grey */
+  font-size: 14px; /* Sets the subtitle size */
+  margin: 0 0 16px; /* Adds space below the subtitle */
+} /* Ends .page-desc rule */
+
+h1 + .page-desc { /* Adjacent sibling combinator: pulls subtitle closer to h1 */
+  margin-top: -12px; /* Reduces the gap directly after the page title */
+} /* Ends h1 + .page-desc rule */
+
+.card-title { /* Styles section headings inside cards */
+  margin: 0 0 14px; /* Adds space below the card title */
+  font-size: 14px; /* Sets a clean compact heading size */
+  font-weight: 600; /* Makes the card heading semi-bold */
+  color: var(--dim); /* Colors the heading soft light grey */
+} /* Ends .card-title rule */
+
+.card-desc { /* Styles helper descriptions inside cards */
+  color: var(--mute); /* Colors helper text muted blue-grey */
+  font-size: 13px; /* Uses a smaller helper font size */
+  margin: 0 0 14px; /* Adds space below the helper text */
+} /* Ends .card-desc rule */
+
+/* ── Shared Card Base ── */
+.card, .budget-card, .auth-card { /* Groups repeated card styles to avoid duplicate rules */
+  background: var(--card); /* Sets the shared dark card background */
+  border: 1px solid var(--border); /* Adds a subtle border around every card */
+  border-radius: 12px; /* Rounds the corners of every card */
+} /* Ends shared card rule */
+
+.card { /* Sets spacing unique to standard cards */
+  padding: 20px; /* Adds generous inner spacing */
+  margin-bottom: 16px; /* Adds space between stacked cards */
+} /* Ends .card rule */
+
+/* ── Stat Cards Row ── */
+.cards { /* Creates the responsive grid for Income, Expenses, and Balance cards */
+  display: grid; /* Uses CSS Grid to arrange the summary cards */
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); /* Wraps cards automatically when narrow */
+  gap: 12px; /* Adds space between the summary cards */
+  margin-bottom: 16px; /* Adds space below the summary card row */
+} /* Ends .cards rule */
+
+.cards .card { /* Descendant combinator: adjusts cards inside the grid */
+  margin: 0; /* Lets the grid gap control spacing instead */
+  position: relative; /* Allows the colored side strip to position inside */
+  overflow: hidden; /* Clips the side strip to rounded card corners */
+} /* Ends .cards .card rule */
+
+.cards .card::before { /* Adds a thin colored accent bar on each stat card */
+  content: ''; /* Creates an empty decorative bar element */
+  position: absolute; /* Places the bar against the left edge of the card */
+  top: 0; /* Starts the bar at the top edge */
+  left: 0; /* Pins the bar to the left edge */
+  width: 3px; /* Makes the accent strip 3 pixels wide */
+  height: 100%; /* Stretches the strip down the full card height */
+  border-radius: 12px 0 0 12px; /* Matches the card's left rounded corners */
+} /* Ends .cards .card::before rule */
+
+.cards .card:nth-child(1)::before { /* Colors the Income card strip */
+  background: var(--green); /* Uses green for Income */
+} /* Ends first stat card strip */
+
+.cards .card:nth-child(2)::before { /* Colors the Expenses card strip */
+  background: var(--red); /* Uses red for Expenses */
+} /* Ends second stat card strip */
+
+.cards .card:nth-child(3)::before { /* Colors the Balance card strip */
+  background: var(--acc); /* Uses emerald accent for Balance */
+} /* Ends third stat card strip */
+
+.cards small { /* Descendant combinator: styles stat labels inside .cards */
+  color: var(--mute); /* Colors labels muted blue-grey */
+  font-size: 12px; /* Keeps stat labels compact */
+  font-weight: 500; /* Uses medium weight for readability */
+  letter-spacing: 0.2px; /* Slightly spaces out small label text */
+} /* Ends .cards small rule */
+
+.cards h2 { /* Descendant combinator: styles stat values inside .cards */
+  margin: 6px 0 0; /* Adds small space between label and number */
+  font-size: 28px; /* Makes summary numbers stand out clearly */
+  font-weight: 700; /* Makes summary numbers bold */
+  letter-spacing: -0.5px; /* Slightly tightens large digit spacing */
+} /* Ends .cards h2 rule */
+
+/* ── Money Colors ── */
+.income { /* Highlights positive income amounts */
+  color: var(--green); /* Sets text color to green */
+} /* Ends .income rule */
+
+.expense { /* Highlights negative expense amounts */
+  color: var(--red); /* Sets text color to red */
+} /* Ends .expense rule */
+
+/* ── Form Controls ── */
+label { /* Styles all form labels */
+  display: block; /* Places each label on its own line above its input */
+  margin: 12px 0 5px; /* Adds vertical space around the label */
+  font-weight: 500; /* Gives labels medium text weight */
+  font-size: 13px; /* Uses a clear compact label size */
+  color: var(--dim); /* Colors labels soft light grey */
+} /* Ends label rule */
+
+input, select { /* Styles text inputs and dropdown selects */
+  font: inherit; /* Matches the page font family and style */
+  padding: 9px 12px; /* Adds comfortable inner padding */
+  background: var(--bg); /* Uses the dark page background inside fields */
+  border: 1px solid var(--border); /* Adds a subtle border around fields */
+  border-radius: 8px; /* Rounds the corners of form fields */
+  width: 100%; /* Stretches fields to fill their container width */
+  color: var(--ink); /* Sets input text to bright light color */
+  font-size: 14px; /* Sets the input text size */
+  outline: none; /* Removes default browser focus ring so custom focus applies */
+  transition: border-color .15s; /* Smoothly changes border color on focus */
+  -webkit-appearance: none; /* Removes default styling in Chrome and Safari */
+  -moz-appearance: none; /* Removes default styling in Firefox */
+  appearance: none; /* Removes default native styling across modern browsers */
+} /* Ends input and select rule */
+
+input:focus, select:focus { /* Styles the active focused form field */
+  border-color: var(--acc); /* Highlights the focused field border in emerald */
+} /* Ends focus rule */
+
+input::placeholder { /* Styles placeholder hint text inside inputs */
+  color: var(--mute); /* Colors hint text muted blue-grey */
+} /* Ends placeholder rule */
+
+input[type="date"], #month { /* Ensures date and month pickers use dark UI */
+  color-scheme: dark; /* Keeps native calendar icons visible on dark backgrounds */
+} /* Ends date and month dark scheme rule */
+
+#month { /* ID selector: sets the width and spacing of the month picker */
+  max-width: 220px; /* Keeps the month picker compact on desktop */
+  margin-bottom: 16px; /* Adds space below the month picker */
+} /* Ends #month rule */
+
+.month-form { /* Places month picker and Show button side by side */
+  display: flex; /* Aligns picker and button in one row */
+  align-items: center; /* Vertically centers picker and button */
+  gap: 10px; /* Adds space between picker and button */
+  flex-wrap: wrap; /* Wraps cleanly on small mobile screens */
+  margin-bottom: 16px; /* Adds space below the month selector row */
+} /* Ends .month-form rule */
+
+.month-form #month { /* Descendant combinator: removes extra bottom gap inside row */
+  margin-bottom: 0; /* Lets .month-form control spacing instead */
+} /* Ends .month-form #month rule */
+
+.inline-form { /* Lets small action buttons stay side by side inside forms */
+  display: inline; /* Prevents the form wrapper from forcing a new line */
+  margin: 0; /* Removes any extra margin around action forms */
+} /* Ends .inline-form rule */
+
+.filter-actions { /* Keeps the Filter button compact beside search and dropdown */
+  flex: 0 0 auto; /* Stops the button column from stretching across the row */
+  min-width: auto; /* Overrides the default .row > * minimum width */
+  display: flex; /* Uses flex to align the button with the inputs */
+  align-items: flex-end; /* Pins the button to the bottom line of the inputs */
+} /* Ends .filter-actions rule */
+
+select { /* Adds a custom down-arrow icon to select dropdowns */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236B7FA3' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); /* Embeds a simple chevron icon */
+  background-repeat: no-repeat; /* Prevents the arrow icon from repeating */
+  background-position: right 12px center; /* Places the arrow on the right side */
+  padding-right: 32px; /* Keeps text from overlapping the arrow icon */
+} /* Ends select arrow rule */
+
+select option { /* Styles dropdown options inside select menus */
+  background: var(--card); /* Keeps option backgrounds dark and readable */
+} /* Ends select option rule */
+
+/* ── Buttons ── */
+button, .btn { /* Styles buttons and link buttons consistently */
+  font: inherit; /* Matches the page font family */
+  font-size: 14px; /* Sets button text size */
+  font-weight: 600; /* Makes button labels semi-bold */
+  padding: 9px 18px; /* Adds comfortable click padding */
+  border: none; /* Removes default browser borders */
+  border-radius: 8px; /* Rounds button corners */
+  cursor: pointer; /* Shows a pointer hand on hover */
+  text-decoration: none; /* Removes underline when styled on an anchor tag */
+  display: inline-block; /* Lets links accept width and padding properly */
+  transition: opacity .15s, background .15s; /* Smoothly fades hover states */
+  width: auto; /* Keeps buttons sized to their label text */
+  background: var(--acc); /* Uses emerald accent for primary buttons */
+  color: #0F1729; /* Uses dark text for high contrast on emerald */
+} /* Ends button and .btn rule */
+
+button:hover, .btn:hover { /* Styles button hover feedback */
+  opacity: .88; /* Slightly dims the button on hover */
+} /* Ends button hover rule */
+
+button.grey, .btn.grey { /* Styles secondary grey buttons */
+  background: var(--card-alt); /* Uses a muted dark card color */
+  color: var(--dim); /* Uses soft light text */
+  border: 1px solid var(--border); /* Adds a subtle border */
+} /* Ends grey button rule */
+
+button.danger { /* Styles destructive delete buttons */
+  background: var(--red-bg); /* Uses soft translucent red background */
+  color: var(--red); /* Uses bright red text */
+  border: 1px solid rgba(244,63,94,0.2); /* Adds a faint red border */
+} /* Ends danger button rule */
+
+button.danger:hover { /* Highlights danger buttons clearly on hover */
+  background: var(--red); /* Switches background to solid red */
+  color: #fff; /* Switches text to white for contrast */
+} /* Ends danger button hover rule */
+
+.btn-group { /* Replaces inline margins between side-by-side buttons */
+  display: flex; /* Arranges buttons neatly in a row */
+  flex-wrap: wrap; /* Allows buttons to wrap on narrow screens */
+  gap: 10px; /* Adds even space between buttons */
+  margin-top: 4px; /* Adds slight breathing room above the button row */
+} /* Ends .btn-group rule */
+
+/* ── Row Layouts ── */
+.row { /* Creates flexible multi-column form rows */
+  display: flex; /* Places child fields side by side */
+  gap: 12px; /* Adds space between columns */
+  flex-wrap: wrap; /* Wraps columns when space runs out */
+  margin-bottom: 12px; /* Adds space below each row */
+} /* Ends .row rule */
+
+.row > * { /* Child combinator: sizes direct items inside .row equally */
+  flex: 1; /* Lets columns share available width evenly */
+  min-width: 140px; /* Prevents columns from getting too narrow */
+} /* Ends .row > * rule */
+
+.filter-row { /* Adds spacing under search and filter controls */
+  margin-bottom: 16px; /* Replaces inline margin-bottom on transactions page */
+} /* Ends .filter-row rule */
+
+/* ── Transactions List ── */
+ul { /* Resets default unordered list styling */
+  list-style: none; /* Removes bullet points */
+  margin: 0; /* Removes default outer margin */
+  padding: 0; /* Removes default inner padding */
+} /* Ends ul rule */
+
+li.tx { /* Styles each transaction row */
+  display: flex; /* Places details on the left and amount on the right */
+  justify-content: space-between; /* Pushes left and right sides apart */
+  align-items: center; /* Vertically centers row content */
+  gap: 12px; /* Adds space between description and amount */
+  padding: 12px 0; /* Adds vertical space inside each row */
+  border-bottom: 1px solid var(--border); /* Adds a divider line between rows */
+} /* Ends li.tx rule */
+
+li.tx:last-child { /* Removes the line under the last transaction */
+  border: 0; /* Clears bottom border on the final item */
+} /* Ends li.tx:last-child rule */
+
+li.tx small { /* Descendant combinator: styles date and category line */
+  color: var(--mute); /* Colors metadata muted blue-grey */
+  display: block; /* Places metadata on its own line below the name */
+  font-size: 12px; /* Uses a compact metadata font size */
+  margin-top: 2px; /* Adds tiny space above metadata */
+} /* Ends li.tx small rule */
+
+li.tx .tx-cat { /* Descendant combinator: styles category pill badge */
+  display: inline-block; /* Allows padding around the category text */
+  font-size: 11px; /* Keeps the category badge small */
+  font-weight: 600; /* Makes the badge text semi-bold */
+  padding: 2px 7px; /* Adds compact pill padding */
+  border-radius: 4px; /* Slightly rounds badge corners */
+  background: var(--acc-dim); /* Gives badge a soft emerald tint */
+  color: var(--acc); /* Colors badge text emerald */
+  margin-right: 6px; /* Adds space between badge and date */
+} /* Ends li.tx .tx-cat rule */
+
+li.tx b:first-child { /* Styles the transaction description title */
+  font-weight: 600; /* Makes description text semi-bold */
+  font-size: 14px; /* Sets description text size */
+} /* Ends li.tx b:first-child rule */
+
+.tx-right { /* Replaces inline CSS on the right side of a transaction row */
+  display: flex; /* Places amount and Delete button side by side */
+  align-items: center; /* Vertically centers amount and Delete button */
+  gap: 10px; /* Adds space between amount and Delete button */
+  flex-shrink: 0; /* Stops the amount area from squishing */
+} /* Ends .tx-right rule */
+
+.tx-amount { /* Replaces inline CSS on transaction amount numbers */
+  font-size: 15px; /* Sets amount font size */
+  font-weight: 700; /* Makes amounts bold and easy to scan */
+  letter-spacing: -0.2px; /* Slightly tightens digit spacing */
+} /* Ends .tx-amount rule */
+
+/* ── Messages ── */
+.msg { /* Styles hidden alert message boxes */
+  padding: 10px 14px; /* Adds space around message text */
+  border-radius: 8px; /* Rounds the message box corners */
+  margin-top: 12px; /* Adds space above the message box */
+  display: none; /* Keeps the box hidden until JS shows a message */
+  font-size: 13px; /* Uses a clear compact message font size */
+} /* Ends .msg rule */
+
+.msg.err { /* Shows red error messages */
+  display: block; /* Makes the error message visible */
+  background: var(--red-bg); /* Uses soft red background */
+  color: var(--red); /* Uses bright red text */
+  border: 1px solid rgba(244,63,94,0.2); /* Adds a faint red border */
+} /* Ends .msg.err rule */
+
+.msg.ok { /* Shows green success messages */
+  display: block; /* Makes the success message visible */
+  background: var(--green-bg); /* Uses soft green background */
+  color: var(--green); /* Uses bright green text */
+  border: 1px solid rgba(16,185,129,0.2); /* Adds a faint green border */
+} /* Ends .msg.ok rule */
+
+#warn { /* ID selector: adds space below the budget warning banner */
+  margin-bottom: 12px; /* Separates the warning box from budget cards */
+} /* Ends #warn rule */
+
+/* ── Progress Bars & Budget Cards ── */
+.bar { /* Styles the empty track of a budget progress bar */
+  height: 8px; /* Sets the progress bar height */
+  background: rgba(255,255,255,0.06); /* Uses a subtle dark track color */
+  border-radius: 99px; /* Gives the bar fully rounded pill ends */
+  overflow: hidden; /* Clips the inner fill bar to the rounded ends */
+  margin: 10px 0 6px; /* Adds vertical spacing around the bar */
+} /* Ends .bar rule */
+
+.bar-fill { /* Styles the colored filled portion of a progress bar */
+  height: 100%; /* Fills the full height of the track */
+  width: 0; /* Starts empty before JS sets the percentage width */
+  border-radius: 99px; /* Keeps the filled end rounded */
+  transition: width .5s cubic-bezier(.4,0,.2,1); /* Animates bar width smoothly */
+} /* Ends .bar-fill rule */
+
+.bar-fill.ok { /* Healthy spending or achieved savings goal color */
+  background: var(--green); /* Sets bar color to green */
+} /* Ends .bar-fill.ok rule */
+
+.bar-fill.warn { /* Spending between 80% and 100% of limit */
+  background: var(--orange); /* Sets bar color to orange */
+} /* Ends .bar-fill.warn rule */
+
+.bar-fill.over { /* Spending above 100% of limit */
+  background: var(--red); /* Sets bar color to red */
+} /* Ends .bar-fill.over rule */
+
+.bar-fill.savings { /* Savings progress below 100% of goal */
+  background: var(--acc); /* Sets bar color to emerald accent */
+} /* Ends .bar-fill.savings rule */
+
+.budget-card { /* Sets spacing unique to 50/30/20 budget cards */
+  padding: 18px 20px; /* Adds balanced inner padding */
+  margin-bottom: 12px; /* Adds space between budget cards */
+} /* Ends .budget-card rule */
+
+.budget-meta { /* Places category name and percentage rule on opposite sides */
+  display: flex; /* Uses flexbox for the top row of each budget card */
+  justify-content: space-between; /* Pushes title and percentage apart */
+  align-items: baseline; /* Aligns text along the bottom baseline */
+  gap: 8px; /* Adds space if text wraps on narrow screens */
+  flex-wrap: wrap; /* Prevents overflow on small phones */
+  margin-bottom: 2px; /* Adds tiny space before the progress bar */
+} /* Ends .budget-meta rule */
+
+.budget-meta b { /* Descendant combinator: styles budget group titles */
+  font-size: 15px; /* Sets group name font size */
+  font-weight: 600; /* Makes group name semi-bold */
+} /* Ends .budget-meta b rule */
+
+.budget-meta span { /* Descendant combinator: styles percentage label */
+  font-size: 13px; /* Uses a compact font size */
+  color: var(--mute); /* Colors label muted blue-grey */
+} /* Ends .budget-meta span rule */
+
+.budget-sub { /* Replaces inline CSS on category example subtitles */
+  display: block; /* Places examples on a new line below the group title */
+  color: var(--mute); /* Colors examples muted blue-grey */
+  font-size: 12px; /* Uses a small helper font size */
+  margin-top: 2px; /* Adds tiny spacing above the subtitle */
+} /* Ends .budget-sub rule */
+
+.budget-footer { /* Replaces inline flex styles under each progress bar */
+  display: flex; /* Places remaining note and totals side by side */
+  justify-content: space-between; /* Pushes note and totals to opposite edges */
+  align-items: baseline; /* Aligns both text items nicely */
+  gap: 8px; /* Adds space if items wrap on small screens */
+  flex-wrap: wrap; /* Allows wrapping on narrow mobile screens */
+} /* Ends .budget-footer rule */
+
+.budget-note { /* Styles remaining or over-budget message text */
+  font-size: 13px; /* Sets readable note size */
+  color: var(--dim); /* Colors note soft light grey */
+  margin-top: 2px; /* Adds slight spacing above the note */
+} /* Ends .budget-note rule */
+
+.budget-pct { /* Styles spent vs limit currency figures */
+  font-size: 12px; /* Uses a compact figure size */
+  font-weight: 700; /* Makes figures bold */
+  color: var(--mute); /* Colors figures muted blue-grey */
+} /* Ends .budget-pct rule */
+
+/* ── Empty State & Divider ── */
+.empty { /* Styles empty transaction list messages */
+  color: var(--mute); /* Colors empty message muted blue-grey */
+  text-align: center; /* Centers the empty message text */
+  padding: 28px 0; /* Adds generous vertical breathing room */
+  font-size: 14px; /* Sets empty state text size */
+} /* Ends .empty rule */
+
+.divider { /* Styles horizontal separator lines inside cards */
+  border: none; /* Removes default 3D browser line */
+  border-top: 1px solid var(--border); /* Draws a clean thin divider line */
+  margin: 16px 0; /* Adds vertical space above and below the line */
+} /* Ends .divider rule */
+
+/* ── Scrollbar (Chrome, Edge, Safari) ── */
+::-webkit-scrollbar { /* Sets custom scrollbar width in WebKit browsers */
+  width: 6px; /* Makes the vertical scrollbar slim */
+} /* Ends scrollbar width rule */
+
+::-webkit-scrollbar-track { /* Styles scrollbar track background */
+  background: transparent; /* Keeps scrollbar track invisible */
+} /* Ends scrollbar track rule */
+
+::-webkit-scrollbar-thumb { /* Styles the draggable scrollbar handle */
+  background: var(--surface); /* Colors the handle dark navy-blue */
+  border-radius: 99px; /* Rounds the scrollbar handle ends */
+} /* Ends scrollbar thumb rule */
+
+/* ── Auth Pages (login.php & signup.php) ── */
+.auth-wrap { /* Centers the login and sign-up card on the screen */
+  min-height: calc(100vh - 64px); /* Leaves room for the footer at the bottom */
+  display: flex; /* Uses flexbox to center the card */
+  align-items: center; /* Centers the card vertically */
+  justify-content: center; /* Centers the card horizontally */
+  padding: 24px; /* Adds outer breathing room on small screens */
+} /* Ends .auth-wrap rule */
+
+.auth-card { /* Sets size and padding unique to auth cards */
+  width: 100%; /* Lets card shrink smoothly on small phones */
+  max-width: 400px; /* Limits card width on larger screens */
+  border-radius: 14px; /* Uses slightly softer rounded corners */
+  padding: 28px; /* Adds spacious inner padding */
+} /* Ends .auth-card rule */
+
+.auth-brand { /* Styles the Spend Smart heading on auth pages */
+  display: flex; /* Places logo icon and brand text side by side */
+  align-items: center; /* Vertically centers icon and text */
+  gap: 8px; /* Adds space between icon and text */
+  margin: 0 0 4px; /* Removes top margin and adds small bottom gap */
+  color: var(--acc); /* Colors brand name emerald accent */
+  font-size: 18px; /* Sets heading font size */
+  font-weight: 700; /* Makes brand heading bold */
+  letter-spacing: -0.3px; /* Slightly tightens letter spacing */
+} /* Ends .auth-brand rule */
+
+.auth-sub { /* Styles the subtitle under the auth brand title */
+  color: var(--mute); /* Colors subtitle muted blue-grey */
+  font-size: 13px; /* Uses a compact subtitle size */
+  margin: 0 0 20px; /* Adds space above the form fields */
+} /* Ends .auth-sub rule */
+
+.auth-card button { /* Descendant combinator: makes auth submit button full width */
+  width: 100%; /* Stretches the submit button across the card */
+  margin-top: 16px; /* Adds space above the submit button */
+} /* Ends .auth-card button rule */
+
+.auth-switch { /* Styles the bottom link to switch between login and sign up */
+  text-align: center; /* Centers the switch text */
+  margin: 16px 0 0; /* Adds space above the switch line */
+  font-size: 13px; /* Uses a compact font size */
+  color: var(--mute); /* Colors prompt text muted blue-grey */
+} /* Ends .auth-switch rule */
+
+.auth-switch a { /* Descendant combinator: styles the switch link */
+  color: var(--acc); /* Colors the link emerald accent */
+  text-decoration: none; /* Removes default underline */
+  font-weight: 600; /* Makes the link semi-bold */
+} /* Ends .auth-switch a rule */
+
+.auth-switch a:hover { /* Underlines the switch link on hover */
+  text-decoration: underline; /* Shows underline feedback on hover */
+} /* Ends .auth-switch a:hover rule */
+
+/* ── Footer ── */
+footer { /* Styles the page footer across all pages */
+  max-width: 920px; /* Matches the main content container width */
+  margin: 0 auto; /* Centers the footer horizontally */
+  padding: 16px 20px 28px; /* Adds spacing around footer text */
+  text-align: center; /* Centers the footer line */
+  color: var(--mute); /* Colors footer text muted blue-grey */
+  font-size: 12px; /* Keeps footer text subtle and compact */
+  border-top: 1px solid var(--border); /* Adds a faint divider above the footer */
+} /* Ends footer rule */
+
+footer p { /* Descendant combinator: removes default paragraph margin in footer */
+  margin: 0; /* Prevents extra space inside the footer */
+} /* Ends footer p rule */
+
+/* ── Responsive Design: Tablets & Mobile ── */
+@media (max-width: 768px) { /* Adjusts layout for screens 768px wide or smaller */
+  header > nav { /* Tightens navigation bar spacing on tablets and phones */
+    padding: 10px 14px; /* Reduces horizontal padding on smaller screens */
+    gap: 8px; /* Keeps even space between wrapped rows */
+  } /* Ends mobile header nav rule */
+
+  .brand { /* Keeps the brand logo in the top-left corner */
+    order: 1; /* Places brand first in the top row */
+    margin-right: 0; /* Removes desktop right margin */
+  } /* Ends mobile .brand rule */
+
+  #nav-user { /* Keeps username and logout button in the top-right corner */
+    order: 2; /* Places user controls next to brand on the top row */
+    margin-left: auto; /* Pushes user controls to the right edge */
+    gap: 8px; /* Slightly tightens gap between username and button */
+  } /* Ends mobile #nav-user rule */
+
+  .nav-links { /* Moves page links onto a clean second row */
+    order: 3; /* Drops links below the brand and user controls */
+    width: 100%; /* Gives links the full width of the header */
+    padding-top: 8px; /* Adds space above the link row */
+    border-top: 1px solid var(--border); /* Separates links from the top row */
+  } /* Ends mobile .nav-links rule */
+
+  .nav-links a { /* Makes navigation links fit nicely on mobile */
+    font-size: 13px; /* Uses slightly smaller link text */
+    padding: 6px 10px; /* Reduces horizontal link padding */
+  } /* Ends mobile .nav-links a rule */
+
+  main { /* Reduces page padding on smaller viewports */
+    padding: 20px 14px 48px; /* Gives content more breathing room on phones */
+  } /* Ends mobile main rule */
+} /* Ends 768px media query */
+
+@media (max-width: 480px) { /* Adjusts layout for small phone screens */
+  h1 { /* Scales down main heading on small phones */
+    font-size: 20px; /* Makes title fit comfortably on narrow screens */
+  } /* Ends phone h1 rule */
+
+  .cards h2 { /* Scales down dashboard totals on small phones */
+    font-size: 24px; /* Prevents large numbers from crowding cards */
+  } /* Ends phone .cards h2 rule */
+
+  #month { /* Makes month picker full width on small phones */
+    max-width: 100%; /* Stretches input across the phone screen */
+  } /* Ends phone #month rule */
+
+  .card, .budget-card { /* Reduces card padding slightly on small phones */
+    padding: 16px; /* Frees up extra width inside cards */
+  } /* Ends phone card rule */
+
+  .auth-card { /* Reduces auth card padding on small phones */
+    padding: 22px 18px; /* Keeps login and sign-up comfortable on small screens */
+  } /* Ends phone .auth-card rule */
+
+  li.tx { /* Allows transaction rows to stack on very narrow phones */
+    flex-wrap: wrap; /* Drops amount row below description if needed */
+    align-items: flex-start; /* Aligns stacked content neatly to the left */
+  } /* Ends phone li.tx rule */
+
+  .tx-right { /* Gives amount and Delete button a clean full row when wrapped */
+    width: 100%; /* Spans the full width of the transaction row */
+    justify-content: space-between; /* Places amount left and Delete button right */
+  } /* Ends phone .tx-right rule */
+
+  .row > * { /* Stacks multi-column form fields vertically on small phones */
+    min-width: 100%; /* Makes each form field take a full line */
+  } /* Ends phone .row > * rule */
+
+  .filter-actions button { /* Stretches Filter button neatly on small phones */
+    width: 100%; /* Matches the full width of stacked inputs */
+  } /* Ends phone filter button rule */
+
+  .btn-group .btn, .btn-group button { /* Gives buttons comfortable tap targets on phones */
+    flex: 1 1 auto; /* Lets buttons share the row evenly */
+    text-align: center; /* Centers button labels cleanly */
+  } /* Ends phone button group rule */
+} /* Ends 480px media query */
